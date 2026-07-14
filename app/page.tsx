@@ -1,14 +1,20 @@
 import { db } from "@/lib/firebase";
 import { collection, getDocs } from "firebase/firestore";
 
+interface User {
+  id: string;
+  name: string;
+  age: number;
+}
+
 export default async function Home() {
   const usersCollection = collection(db, "users");
   const usersSnapshot = await getDocs(usersCollection);
 
-  const users = usersSnapshot.docs.map((doc) => ({
+  const users: User[] = usersSnapshot.docs.map((doc) => ({
     id: doc.id,
     ...doc.data(),
-  }));
+  } as User));
 
   return (
     <div>
